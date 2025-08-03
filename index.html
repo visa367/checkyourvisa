@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visa File Access</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: #000;
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slider {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .slider img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      animation: fadeSlider 20s infinite;
+    }
+
+    .slider img:nth-child(1) {
+      animation-delay: 0s;
+    }
+    .slider img:nth-child(2) {
+      animation-delay: 5s;
+    }
+    .slider img:nth-child(3) {
+      animation-delay: 10s;
+    }
+    .slider img:nth-child(4) {
+      animation-delay: 15s;
+    }
+
+    @keyframes fadeSlider {
+      0% { opacity: 0; }
+      10% { opacity: 1; }
+      25% { opacity: 1; }
+      35% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    .container {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      color: #00ffd5;
+      text-shadow: 0 0 10px #00ffd5;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    input {
+      padding: 12px 20px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+      background-color: #ffffffdd;
+      color: #000;
+      box-shadow: 0 0 10px rgba(255,255,255,0.2);
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background-color: #00ffd5;
+      color: #000;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #00c7aa;
+    }
+  </style>
+</head>
+<body>
+  <div class="slider">
+  <img src="https://images.unsplash.com/photo-1589820296156-2454bb8a6b2e?auto=format&fit=crop&w=1400&q=80" alt="Australia Visa">
+  <img src="https://images.unsplash.com/photo-1604014237744-27ba4c8dbda4?auto=format&fit=crop&w=1400&q=80" alt="Canada Visa">
+  <img src="https://images.unsplash.com/photo-1619940035426-7a419f226515?auto=format&fit=crop&w=1400&q=80" alt="UK Visa">
+  <img src="https://images.unsplash.com/photo-1575302241600-24c1e54745a5?auto=format&fit=crop&w=1400&q=80" alt="Saudi Visa">
+</div>
+
+  <div class="container">
+    <h1>Check Your Visa File</h1>
+    <form onsubmit="handleSubmit(event)">
+      <input type="text" id="passport" placeholder="Enter Your Passport Number" required />
+      <input type="date" id="dob" placeholder="Enter Your DOB" required />
+      <button type="submit">Search File</button>
+    </form>
+  </div>
+
+  <script>
+    // Simple example for redirection (you can expand this later)
+    function handleSubmit(e) {
+      e.preventDefault();
+      const passport = document.getElementById("passport").value.trim();
+      const dob = document.getElementById("dob").value.trim();
+
+      // Example static match - you can expand this with actual list or JSON later
+      if (passport === "AB1234567" && dob === "1995-03-21") {
+        window.location.href = "https://drive.google.com/your-pdf-link";
+      } else {
+        alert("No file found for the entered details.");
+      }
+    }
+  </script>
+</body>
+</html>
